@@ -1,0 +1,6 @@
+implementation: PeTTa
+profile: PeTTa-Core
+source_commit: 16e92b4ed44be144148de1c810155b9d03e57427
+features: []
+expected_failures: []
+

@@ -1,0 +1,13 @@
+results:
+  - "5"
+  - "ok"
+  - "(yes no yes)"
+  - "()"
+  - "(no)"
+  - "()"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same

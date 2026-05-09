@@ -1,0 +1,24 @@
+results:
+  - "true"
+  - "5"
+  - "true"
+  - "true"
+  - "true"
+  - "true"
+  - "library-stack-lifo"
+  - "library-import-backtracks"
+  - "second"
+  - "second"
+  - "first"
+  - "first"
+  - "static-missing"
+  - "true"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features:
+  - prolog-ffi
+  - static-import
+  - git-import
+classification: feature-gated

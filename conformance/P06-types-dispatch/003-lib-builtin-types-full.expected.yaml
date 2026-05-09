@@ -1,0 +1,46 @@
+results:
+  - "true"
+  - "(-> Number Number Number)"
+  - "(-> Number Number Number)"
+  - "(-> Number Number Number)"
+  - "(-> Number Number Number)"
+  - "(-> Number Number Number)"
+  - "(-> Number Number Bool)"
+  - "(-> Number Number Bool)"
+  - "(-> Number Number Bool)"
+  - "(-> Number Number Bool)"
+  - "(-> $_0 $_1 Bool)"
+  - "(-> $_0 $_1 Bool)"
+  - "(-> Number Number Number)"
+  - "(-> Number Number)"
+  - "(-> Number Number)"
+  - "(-> Number Number Number)"
+  - "(-> Number Number)"
+  - "(-> Number Number)"
+  - "(-> Number Number)"
+  - "(-> Number Number)"
+  - "(-> Number Number)"
+  - "(-> Number Number)"
+  - "(-> Number Number)"
+  - "(-> Number Number)"
+  - "(-> Number Number)"
+  - "(-> Number Number)"
+  - "(-> $_0 Number)"
+  - "(-> $_0 Number)"
+  - "(-> Number Number Number)"
+  - "(-> Number Number Number)"
+  - "(-> Number Number)"
+  - "(-> Number Bool)"
+  - "(-> Number Bool)"
+  - "(-> Bool Bool Bool)"
+  - "(-> Bool Bool Bool)"
+  - "(-> Bool Bool)"
+  - "(-> Bool Bool Bool)"
+stdout_contains: []
+stderr_contains: []
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same

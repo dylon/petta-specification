@@ -1,0 +1,18 @@
+results:
+  - "1"
+  - ""abc\""
+  - "parse-empty-error"
+  - "parse-var-error"
+  - "parse-trailing-token-error"
+  - "parse-trailing-form-error"
+  - "Symbol"
+  - "source-inf-error"
+stdout_contains: []
+stderr_contains: []
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features:
+  - prolog-ffi
+classification: feature-gated

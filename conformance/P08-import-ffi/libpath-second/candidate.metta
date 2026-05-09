@@ -1,0 +1,1 @@
+(= (candidate-second) second)

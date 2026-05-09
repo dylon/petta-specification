@@ -1,0 +1,14 @@
+results:
+  - "(2 42)"
+  - "true"
+  - "(2)"
+  - "add-empty-fail"
+  - "add-nonlist-fail"
+  - "remove-empty-fail"
+  - "remove-nonlist-fail"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same

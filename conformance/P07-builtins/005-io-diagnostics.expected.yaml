@@ -1,0 +1,15 @@
+results:
+  - "hello"
+  - "traced"
+  - "is 2, should 2. ✅"
+  - "true"
+  - "3"
+  - "true"
+  - "true"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same
+stderr_empty: true

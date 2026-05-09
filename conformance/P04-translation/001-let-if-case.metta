@@ -1,0 +1,6 @@
+!(let $x 2 (+ $x 3))
+!(case (1 2) (((1 1) bad) ((1 2) ok) (Empty fallback)))
+!(collapse (if (superpose (true false true)) yes no))
+!(collapse (if (empty) yes no))
+!(collapse (if foo yes no))
+!(collapse (if false yes))

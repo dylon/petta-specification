@@ -1,0 +1,32 @@
+results:
+  - "3"
+  - "42"
+  - "sqrt-ok"
+  - "true"
+  - "hello Ada"
+  - "1"
+  - "2"
+  - "(@ false)"
+  - "(@ none)"
+  - "py-empty-fails"
+  - "py-spec-type"
+  - "py-two-input-options-error"
+  - "py-two-input-options-error-2"
+  - "(partial py-call ((len (a b)) 2 3))"
+  - "py-scalar-fails"
+  - "py-method-no-receiver-fails"
+  - "py-multidot-builtin-error"
+  - "$_"
+  - "false"
+  - "true"
+  - "false"
+  - "(a b)"
+  - "pyerr"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features:
+  - python-ffi
+classification: feature-gated
+stderr_empty: true

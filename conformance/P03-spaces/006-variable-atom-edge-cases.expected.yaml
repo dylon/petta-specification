@@ -1,0 +1,9 @@
+results:
+  - "add-var-error"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same
+stderr_empty: true

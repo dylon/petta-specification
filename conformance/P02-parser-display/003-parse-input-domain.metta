@@ -1,0 +1,8 @@
+!(parse 1)
+!(progn (translatePredicate (char_code $q 34)) (translatePredicate (char_code $b 92)) (translatePredicate (atomics_to_string ($q abc $b $q) $s)) (parse $s))
+!(case (catch (parse ())) (((Error $e $ctx) parse-empty-error) ((Error $e) parse-empty-error-1) (Empty no)))
+!(case (catch (parse $x)) (((Error $e $ctx) parse-var-error) ((Error $e) parse-var-error-1) (Empty no)))
+!(case (catch (parse "a b")) (((Error $e $ctx) parse-trailing-token-error) ((Error $e) parse-trailing-token-error-1) (Empty no)))
+!(case (catch (parse "(a) (b)")) (((Error $e $ctx) parse-trailing-form-error) ((Error $e) parse-trailing-form-error-1) (Empty no)))
+!(get-metatype (parse "1.0Inf"))
+!(case (catch (isinf-math 1.0Inf)) (((Error $e $ctx) source-inf-error) ((Error $e) source-inf-error-1) (Empty no)))

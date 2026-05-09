@@ -1,0 +1,9 @@
+results:
+  - []
+  - "42"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same

@@ -1,0 +1,11 @@
+results: []
+stderr_contains:
+  - "Arguments are not sufficiently instantiated"
+exit_code: 2
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features:
+  - prolog-ffi
+classification: same
+stderr_empty: false

@@ -1,0 +1,41 @@
+results:
+  - "false"
+  - "true"
+  - "true"
+  - "false"
+  - "false"
+  - "(true false)"
+  - "(false true)"
+  - "true"
+  - "true"
+  - "true"
+  - "true"
+  - "true"
+  - "true"
+  - "true"
+  - "true"
+  - "true"
+  - "(a b c)"
+  - "(a (b c))"
+  - "a"
+  - "(b c)"
+  - "a"
+  - "b"
+  - "3"
+  - "(a b)"
+  - "(a b c)"
+  - "true"
+  - "(true true)"
+  - "(a c)"
+  - "(b c)"
+  - "(a a)"
+  - "(a c)"
+  - "(c b a)"
+  - "c"
+  - "(a b)"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same

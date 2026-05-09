@@ -1,0 +1,30 @@
+results:
+  - "true"
+  - "(42 43)"
+  - "true"
+  - "(cons 42 (43))"
+  - "5"
+  - "a"
+  - "(a b)"
+  - "(a b b c)"
+  - "(b c)"
+  - "(a c)"
+  - "no-default"
+  - "key-failed"
+  - "2"
+  - "2"
+  - "2"
+  - "forward-error"
+  - "1"
+  - "later-pattern-veto"
+  - "1"
+  - "(value pattern)"
+  - "2"
+  - "(user generated)"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same
+stderr_empty: true

@@ -1,0 +1,12 @@
+results:
+  - "2"
+  - "4"
+  - "6"
+  - "dynamic-hyperpose-empty-fails"
+exit_code: 0
+order_significant: false
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: host-scheduler-dependent
+stderr_empty: true

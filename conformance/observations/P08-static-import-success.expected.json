@@ -1,0 +1,29 @@
+{
+  "results": ["true", "true", "a", "(b c)"],
+  "stdout": "",
+  "stderr": "",
+  "exit_code": 0,
+  "timed_out": false,
+  "exceptions": [],
+  "side_effects": [
+    {
+      "index": 0,
+      "kind": "filesystem",
+      "scope": "process",
+      "target": "static-import!",
+      "payload": "converted static-data.metta to Prolog and qcompiled it"
+    },
+    {
+      "index": 1,
+      "kind": "dynamic-db",
+      "scope": "transaction-aware",
+      "target": "&static",
+      "payload": "consulted generated static facts into the requested space"
+    }
+  ],
+  "order_significant": true,
+  "effect_order_significant": true,
+  "profile": "PeTTa-Core",
+  "features": ["prolog-ffi", "static-import"],
+  "classification": "feature-gated"
+}

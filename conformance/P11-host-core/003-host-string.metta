@@ -1,0 +1,1 @@
+!(stringToChars "hi")

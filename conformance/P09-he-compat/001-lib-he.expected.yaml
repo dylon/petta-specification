@@ -1,0 +1,31 @@
+results:
+  - "Not specialized for-each-in-atom_Spec_[id]/3"
+  - "true"
+  - "ok"
+  - "bad"
+  - "true"
+  - "true"
+  - "ok"
+  - "bad"
+  - "fact"
+  - "add-reduct-error"
+  - "yes"
+  - "no"
+  - "(Error boom)"
+  - "alt"
+  - "(1 2)"
+  - "(+ 1 2)"
+  - "3"
+  - "(unquote a)"
+  - "true"
+  - "true"
+  - "false"
+  - "Number"
+  - "yes"
+  - "true"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-HE-Compat
+features: []
+classification: he-compat-library-gap

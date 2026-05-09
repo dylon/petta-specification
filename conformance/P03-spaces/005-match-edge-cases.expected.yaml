@@ -1,0 +1,11 @@
+results:
+  - "comma-ok"
+  - "a"
+  - "((vp one))"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same
+stderr_empty: true

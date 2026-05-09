@@ -1,0 +1,28 @@
+results:
+  - "a"
+  - "ok"
+  - "hit"
+  - "4"
+  - "v"
+  - "7"
+  - "5"
+  - "true"
+  - "true"
+  - "6"
+  - "6"
+  - "(2 3 4)"
+  - "(2 3)"
+  - "7"
+  - "(+ 1 2)"
+  - "3"
+  - "5"
+  - "5"
+  - "3"
+  - "ok"
+  - "3"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same

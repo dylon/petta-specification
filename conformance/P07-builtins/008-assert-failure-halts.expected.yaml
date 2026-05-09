@@ -1,0 +1,11 @@
+results:
+  - "Assertion failed: false"
+stdout_contains:
+  - "Assertion failed: false"
+exit_code: 1
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same
+stderr_empty: true

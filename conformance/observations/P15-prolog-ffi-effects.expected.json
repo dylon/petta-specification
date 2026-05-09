@@ -1,0 +1,36 @@
+{
+  "results": ["true", "true", "(true)", "(true)"],
+  "stdout": "",
+  "stderr": "",
+  "exit_code": 0,
+  "timed_out": false,
+  "exceptions": [],
+  "side_effects": [
+    {
+      "index": 0,
+      "kind": "prolog-ffi",
+      "scope": "process",
+      "target": "load_files",
+      "payload": "injectPrologCode loads code from an open string stream"
+    },
+    {
+      "index": 1,
+      "kind": "dynamic-db",
+      "scope": "transaction-aware",
+      "target": "ffi_injected/1",
+      "payload": "asserted by injected Prolog code"
+    },
+    {
+      "index": 2,
+      "kind": "prolog-ffi",
+      "scope": "process",
+      "target": "retractPredicate",
+      "payload": "cuts after first matching retract"
+    }
+  ],
+  "order_significant": true,
+  "effect_order_significant": true,
+  "profile": "PeTTa-Core",
+  "features": ["prolog-ffi"],
+  "classification": "feature-gated"
+}

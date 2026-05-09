@@ -1,0 +1,46 @@
+results:
+  - "true"
+  - "foobar"
+  - "superpose"
+  - "true"
+  - "(tmp_fact ok)"
+  - "predicate-var-head-error"
+  - "(atom_length "hello" 5)"
+  - "()"
+  - "(atom_concat foo bar)"
+  - "true"
+  - "5"
+  - "3.0"
+  - "call-missing"
+  - "true"
+  - "true"
+  - "true"
+  - "false"
+  - "true"
+  - "true"
+  - "(first second)"
+  - "true"
+  - "true"
+  - "(true)"
+  - "(true)"
+  - "ffi-exists"
+  - "true"
+  - "caught"
+  - "true"
+  - "true"
+  - "true"
+  - "true"
+  - "true"
+  - "true"
+  - "true"
+  - "fun-meta-present"
+  - "1"
+  - "1"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features:
+  - prolog-ffi
+classification: feature-gated
+stderr_empty: true

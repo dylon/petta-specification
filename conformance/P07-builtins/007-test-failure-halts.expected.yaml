@@ -1,0 +1,11 @@
+results:
+  - "is 2, should 3. ❌"
+stdout_contains:
+  - "is 2, should 3."
+exit_code: 1
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same
+stderr_empty: true

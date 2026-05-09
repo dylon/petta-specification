@@ -1,0 +1,8 @@
+!(progn (add-atom &self (db a)) (match &self (db $x) $x))
+!(progn (remove-atom &self (db a)) (case (match &self (db a) found) ((found leak) (Empty removed))))
+!(progn (change-state! sample 1) (get-state sample))
+!(progn (collapse (let $x (superpose (2 3)) (progn (change-state! failed-branch $x) (empty)))) (get-state failed-branch))
+!(progn (add-atom &self (= (dyn $x) (+ $x 10))) (dyn 5))
+!(progn (remove-atom &self (= (dyn $x) (+ $x 10))) (case (dyn 5) ((15 leak) (Empty removed-fn))))
+!(progn (collapse (add-atom &self (= (bad-leak) (progn)))) (case (match &self (= (bad-leak) (progn)) seen) ((seen leaked-bad) (Empty no-leak))))
+!(case (collapse (bind! statex value)) ((() bind-shape-fails) (Empty bad)))

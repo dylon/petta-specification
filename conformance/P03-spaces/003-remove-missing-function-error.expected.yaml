@@ -1,0 +1,11 @@
+results: []
+stderr_contains:
+  - "Unknown procedure"
+  - "translated_from/2"
+exit_code: 2
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same
+stderr_empty: false

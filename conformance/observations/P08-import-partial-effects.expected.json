@@ -1,0 +1,29 @@
+{
+  "results": ["import-failed-after-partial-effect", "partial-effect-visible"],
+  "stdout": "",
+  "stderr": "",
+  "exit_code": 0,
+  "timed_out": false,
+  "exceptions": [],
+  "side_effects": [
+    {
+      "index": 0,
+      "kind": "filesystem",
+      "scope": "process",
+      "target": "import!",
+      "payload": "file resolution and prefix forms may run before failure"
+    },
+    {
+      "index": 1,
+      "kind": "janus",
+      "scope": "process",
+      "target": "sys.path",
+      "payload": "python import appends directory before importing module"
+    }
+  ],
+  "order_significant": true,
+  "effect_order_significant": true,
+  "profile": "PeTTa-Core",
+  "features": ["python-ffi"],
+  "classification": "feature-gated"
+}

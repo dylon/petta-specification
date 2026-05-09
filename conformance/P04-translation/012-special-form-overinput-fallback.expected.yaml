@@ -1,0 +1,21 @@
+results:
+  - "(call 3 extra)"
+  - "(with_mutex m 3 extra)"
+  - "(partial let ($_0 1 $_0 extra))"
+  - "(collapse 3 extra)"
+  - "(cut extra)"
+  - "(once 3 extra)"
+  - "(if true ok bad extra)"
+  - "(transaction 3 extra)"
+  - "(hyperpose (2) extra)"
+  - "(quote 3 extra)"
+  - "(partial eval ((+ 1 2) extra))"
+  - "(catch 3 extra)"
+stdout_contains: []
+stderr_contains: []
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same

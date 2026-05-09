@@ -1,0 +1,15 @@
+-Q . PeTTaSpec
+Terms.v
+Spaces.v
+Observations.v
+HostTerms.v
+Effects.v
+WAMState.v
+DynamicDB.v
+PrologGoals.v
+Transactions.v
+Concurrency.v
+JanusModel.v
+Translation.v
+Builtins.v
+Bisimilarity.v

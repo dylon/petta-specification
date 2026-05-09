@@ -1,0 +1,28 @@
+results:
+  - "committed"
+  - "rollback"
+  - "rollback-throw"
+  - "9"
+  - "mutex-name-raw"
+  - "(2 2 2)"
+  - "hyperpose-empty-fails"
+  - "one"
+  - "a"
+  - "leaked-lambda"
+  - "persisted"
+  - "(worker-parent-hidden)"
+  - "worker-state-hidden"
+  - "worker-db-leaked"
+  - "tx-predicate-indicator-leaked"
+  - "hyperpose-worker-error"
+  - "nested-ok"
+  - "nested-rollback"
+  - "mutex-after-fail"
+  - "mutex-after-throw"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same
+stderr_empty: true

@@ -1,0 +1,18 @@
+results:
+  - "true"
+  - "false"
+  - "true"
+  - "true"
+  - "(a)"
+  - "x"
+  - "()"
+  - "true"
+  - "caught"
+  - "($_0 $_0)"
+  - "($_0 $_1)"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same

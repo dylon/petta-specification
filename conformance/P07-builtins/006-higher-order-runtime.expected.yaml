@@ -1,0 +1,11 @@
+results:
+  - "6"
+  - "(2 3 4)"
+  - "(2 3)"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same
+stderr_empty: true

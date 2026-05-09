@@ -1,0 +1,11 @@
+results: []
+stdout_contains: []
+stderr_contains:
+  - "failed to process form: parsed(expression,(),[])"
+stderr_empty: false
+exit_code: 2
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Kernel
+features: []
+classification: same

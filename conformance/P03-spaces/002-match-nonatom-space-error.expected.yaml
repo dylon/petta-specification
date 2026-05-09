@@ -1,0 +1,10 @@
+results: []
+stderr_contains:
+  - "Type error"
+exit_code: 2
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same
+stderr_empty: false

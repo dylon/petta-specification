@@ -1,0 +1,36 @@
+{
+  "results": ["worker-db-leaked", "parent-write-hidden"],
+  "stdout": "",
+  "stderr": "",
+  "exit_code": 0,
+  "timed_out": false,
+  "exceptions": [],
+  "side_effects": [
+    {
+      "index": 0,
+      "kind": "thread",
+      "scope": "scheduler",
+      "target": "hyperpose",
+      "payload": "worker-created"
+    },
+    {
+      "index": 1,
+      "kind": "dynamic-db",
+      "scope": "transaction-aware",
+      "target": "&self",
+      "payload": "worker add-atom committed outside parent transaction"
+    },
+    {
+      "index": 2,
+      "kind": "dynamic-db",
+      "scope": "transaction-aware",
+      "target": "&self",
+      "payload": "parent add-atom rolled back"
+    }
+  ],
+  "order_significant": true,
+  "effect_order_significant": false,
+  "profile": "PeTTa-Core",
+  "features": [],
+  "classification": "same"
+}

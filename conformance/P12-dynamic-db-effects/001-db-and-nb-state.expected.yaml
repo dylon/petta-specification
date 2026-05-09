@@ -1,0 +1,16 @@
+results:
+  - "a"
+  - "removed"
+  - "1"
+  - "3"
+  - "(dyn 5)"
+  - "removed-fn"
+  - "leaked-bad"
+  - "bind-shape-fails"
+exit_code: 0
+order_significant: true
+alpha_equivalent: true
+profile: PeTTa-Core
+features: []
+classification: same
+stderr_empty: true

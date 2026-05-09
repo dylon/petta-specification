@@ -1,0 +1,36 @@
+{
+  "results": ["3", "persisted"],
+  "stdout": "",
+  "stderr": "",
+  "exit_code": 0,
+  "timed_out": false,
+  "exceptions": [],
+  "side_effects": [
+    {
+      "index": 0,
+      "kind": "janus",
+      "scope": "process",
+      "target": "python/petta.py",
+      "payload": "consults src/main.pl and python/helper.pl once"
+    },
+    {
+      "index": 1,
+      "kind": "dynamic-db",
+      "scope": "transaction-aware",
+      "target": "working_dir/1",
+      "payload": "load_metta_file replaces working directory facts"
+    },
+    {
+      "index": 2,
+      "kind": "janus",
+      "scope": "process",
+      "target": "run_metta_helper",
+      "payload": "raw single-quoted argument interpolation"
+    }
+  ],
+  "order_significant": true,
+  "effect_order_significant": true,
+  "profile": "PeTTa-Core",
+  "features": ["python-ffi"],
+  "classification": "feature-gated"
+}

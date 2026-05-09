@@ -1,0 +1,1 @@
+!(trace! "label" 42)

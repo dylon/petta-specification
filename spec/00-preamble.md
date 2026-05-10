@@ -91,7 +91,7 @@ Judgments:
 |-----------------------------|-------------------------------------------------------------------|
 | `parse(S) => t`             | Source text parses to PeTTa runtime term `t`.                     |
 | `print(t) => S`             | Runtime term prints to PeTTa surface text `S`.                    |
-| `Space |= t`                | Term `t` is stored in `Space`.                                    |
+| `Space \|= t`               | Term `t` is stored in `Space`.                                    |
 | `match(Space, p, b) => r`   | Space match with pattern `p` and body `b` can produce result `r`. |
 | `translate(t) => (Gs, Out)` | `translate_expr(t, Gs, Out)` succeeds.                            |
 | `run(P) => Obs`             | Running program `P` produces observation `Obs`.                   |

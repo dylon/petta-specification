@@ -5,24 +5,24 @@
 Conformance tests live under `conformance/`. PeTTa-specific suites use the
 prefix `P`:
 
-| Suite | Purpose |
-| --- | --- |
-| `P01-smoke` | Basic runnable checks for the harness. |
-| `P02-parser-display` | Parser and printer behavior. |
-| `P03-spaces` | Space assertion, removal, matching, order. |
-| `P04-translation` | Special forms and smart dispatch. |
-| `P05-nondeterminism` | `superpose`, `collapse`, cut, branch failure. |
-| `P06-types-dispatch` | Type facts, metatypes, typed dispatch. |
-| `P07-builtins` | Core registered predicates. |
-| `P08-import-ffi` | Feature-gated imports and FFI. |
-| `P09-he-compat` | `lib_he.metta` compatibility behavior. |
-| `P10-bisim-diff` | PeTTa-vs-HE difference classification. |
-| `P11-host-core` | SWI unification, control, answer reification, exceptions. |
-| `P12-dynamic-db-effects` | Dynamic predicate database and non-backtrackable state. |
-| `P13-transactions-concurrency` | Transactions, mutexes, and hyperpose. |
-| `P14-janus-python` | Janus/Python FFI under `python-ffi`. |
-| `P15-host-ffi-effects` | Expanded Prolog FFI effects under `prolog-ffi`. |
-| `P17-python-api` | Python wrapper API observations under `python-ffi`. |
+| Suite                          | Purpose                                                   |
+|--------------------------------|-----------------------------------------------------------|
+| `P01-smoke`                    | Basic runnable checks for the harness.                    |
+| `P02-parser-display`           | Parser and printer behavior.                              |
+| `P03-spaces`                   | Space assertion, removal, matching, order.                |
+| `P04-translation`              | Special forms and smart dispatch.                         |
+| `P05-nondeterminism`           | `superpose`, `collapse`, cut, branch failure.             |
+| `P06-types-dispatch`           | Type facts, metatypes, typed dispatch.                    |
+| `P07-builtins`                 | Core registered predicates.                               |
+| `P08-import-ffi`               | Feature-gated imports and FFI.                            |
+| `P09-he-compat`                | `lib_he.metta` compatibility behavior.                    |
+| `P10-bisim-diff`               | PeTTa-vs-HE difference classification.                    |
+| `P11-host-core`                | SWI unification, control, answer reification, exceptions. |
+| `P12-dynamic-db-effects`       | Dynamic predicate database and non-backtrackable state.   |
+| `P13-transactions-concurrency` | Transactions, mutexes, and hyperpose.                     |
+| `P14-janus-python`             | Janus/Python FFI under `python-ffi`.                      |
+| `P15-host-ffi-effects`         | Expanded Prolog FFI effects under `prolog-ffi`.           |
+| `P17-python-api`               | Python wrapper API observations under `python-ffi`.       |
 
 Every suite directory MUST contain either executable `.metta` tests or a
 `README.md` explaining why the suite is intentionally metadata-only. Empty

@@ -32,11 +32,11 @@ by default. Appendices are informative unless explicitly marked **[N]**.
 PeTTa implementations declare one primary profile and zero or more feature
 gates.
 
-| Profile | Required behavior |
-| --- | --- |
-| `PeTTa-Kernel` | Parser/printer, top-level forms, atom representation, space storage, matching, translation semantics, smart dispatch, basic nondeterminism, and top-level observations. |
-| `PeTTa-Core` | `PeTTa-Kernel` plus the complete source semantics of every builtin registered by `src/metta.pl` at load time and the default `lib_builtin_types.metta` type declarations when explicitly imported. |
-| `PeTTa-HE-Compat` | `PeTTa-Core` plus `lib/lib_he.metta` behavior, specified as a compatibility library rather than native HE kernel semantics. |
+| Profile           | Required behavior                                                                                                                                                                                  |
+|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `PeTTa-Kernel`    | Parser/printer, top-level forms, atom representation, space storage, matching, translation semantics, smart dispatch, basic nondeterminism, and top-level observations.                            |
+| `PeTTa-Core`      | `PeTTa-Kernel` plus the complete source semantics of every builtin registered by `src/metta.pl` at load time and the default `lib_builtin_types.metta` type declarations when explicitly imported. |
+| `PeTTa-HE-Compat` | `PeTTa-Core` plus `lib/lib_he.metta` behavior, specified as a compatibility library rather than native HE kernel semantics.                                                                        |
 
 Feature gates constrain availability in portable conformance runs. They do not
 remove the obligation to specify the pinned source behavior. In particular,
@@ -48,53 +48,53 @@ their tests use host-dependent classifications rather than feature gates.
 
 Feature gates:
 
-| Gate | Source | Meaning |
-| --- | --- | --- |
-| `python-ffi` | `src/metta.pl`, `python/petta.py` | Janus Python calls and Python wrapper API. |
-| `prolog-ffi` | `src/metta.pl`, `lib/lib_import.pl`, `lib/lib_zar.pl` | Prolog predicate registration, assertion, retraction, module loading, command-line predicates. |
-| `static-import` | `lib/lib_import.pl` | `.metta` to Prolog/QLF static data import. |
-| `git-import` | `lib/lib_import.pl` | Network clone and build of external libraries. |
-| `mork` | `run.sh`, `build.sh`, `python/petta.py` | Optional MORK atomspace backend and wrapper argv adjustment when the MORK shared library is present. |
-| `mm2` | `lib/lib_mm2.metta` | MM2 helper syntax and optional MORK/MM2 integration. |
-| `spaces-extra` | `lib/lib_spaces.metta` | Extra helper predicates over PeTTa spaces. |
-| `vector` | `lib/lib_vector.metta` | Vector helper library. |
-| `combinatorics` | `lib/lib_combinatorics.metta` | Range, selection, and combinatoric helper library. |
-| `datastructures` | `lib/lib_datastructures.metta` | Queue and set-like helper library. |
-| `roman` | `lib/lib_roman.metta` | Higher-order/list helper library. |
-| `patrick` | `lib/lib_patrick.metta` | Compose/iterate/translator-rule helper library. |
-| `faiss` | external library imports | Optional vector-space behavior. |
-| `pln` | `lib/lib_pln.metta` | PLN library semantics. |
-| `nars` | `lib/lib_nars.metta` | NARS library semantics. |
-| `llm` | `lib/lib_llm.metta`, `lib/lib_llm.py` | LLM helpers and external API calls. |
+| Gate             | Source                                                | Meaning                                                                                              |
+|------------------|-------------------------------------------------------|------------------------------------------------------------------------------------------------------|
+| `python-ffi`     | `src/metta.pl`, `python/petta.py`                     | Janus Python calls and Python wrapper API.                                                           |
+| `prolog-ffi`     | `src/metta.pl`, `lib/lib_import.pl`, `lib/lib_zar.pl` | Prolog predicate registration, assertion, retraction, module loading, command-line predicates.       |
+| `static-import`  | `lib/lib_import.pl`                                   | `.metta` to Prolog/QLF static data import.                                                           |
+| `git-import`     | `lib/lib_import.pl`                                   | Network clone and build of external libraries.                                                       |
+| `mork`           | `run.sh`, `build.sh`, `python/petta.py`               | Optional MORK atomspace backend and wrapper argv adjustment when the MORK shared library is present. |
+| `mm2`            | `lib/lib_mm2.metta`                                   | MM2 helper syntax and optional MORK/MM2 integration.                                                 |
+| `spaces-extra`   | `lib/lib_spaces.metta`                                | Extra helper predicates over PeTTa spaces.                                                           |
+| `vector`         | `lib/lib_vector.metta`                                | Vector helper library.                                                                               |
+| `combinatorics`  | `lib/lib_combinatorics.metta`                         | Range, selection, and combinatoric helper library.                                                   |
+| `datastructures` | `lib/lib_datastructures.metta`                        | Queue and set-like helper library.                                                                   |
+| `roman`          | `lib/lib_roman.metta`                                 | Higher-order/list helper library.                                                                    |
+| `patrick`        | `lib/lib_patrick.metta`                               | Compose/iterate/translator-rule helper library.                                                      |
+| `faiss`          | external library imports                              | Optional vector-space behavior.                                                                      |
+| `pln`            | `lib/lib_pln.metta`                                   | PLN library semantics.                                                                               |
+| `nars`           | `lib/lib_nars.metta`                                  | NARS library semantics.                                                                              |
+| `llm`            | `lib/lib_llm.metta`, `lib/lib_llm.py`                 | LLM helpers and external API calls.                                                                  |
 
 ## 0.4 Notation
 
 The spec uses these metavariables:
 
-| Name | Ranges over |
-| --- | --- |
-| `t, u, v` | PeTTa terms, represented at runtime as Prolog terms. |
-| `S` | PeTTa source text. |
-| `F` | a PeTTa function symbol / registered Prolog predicate name. |
-| `Args` | a sequence of PeTTa argument terms. |
-| `G` | a Prolog goal generated by translation. |
-| `Gs` | a list of Prolog goals. |
-| `Out` | the output term produced by translating or executing an expression. |
-| `Space` | an atomspace name, represented as a Prolog atom such as `&self`. |
-| `Obs` | an observable run result as defined in `spec/09`. |
-| `HostState` | SWI/WAM-style state as defined in `spec/15`. |
-| `Effect` | structured effect event as defined in `spec/16`. |
+| Name        | Ranges over                                                         |
+|-------------|---------------------------------------------------------------------|
+| `t, u, v`   | PeTTa terms, represented at runtime as Prolog terms.                |
+| `S`         | PeTTa source text.                                                  |
+| `F`         | a PeTTa function symbol / registered Prolog predicate name.         |
+| `Args`      | a sequence of PeTTa argument terms.                                 |
+| `G`         | a Prolog goal generated by translation.                             |
+| `Gs`        | a list of Prolog goals.                                             |
+| `Out`       | the output term produced by translating or executing an expression. |
+| `Space`     | an atomspace name, represented as a Prolog atom such as `&self`.    |
+| `Obs`       | an observable run result as defined in `spec/09`.                   |
+| `HostState` | SWI/WAM-style state as defined in `spec/15`.                        |
+| `Effect`    | structured effect event as defined in `spec/16`.                    |
 
 Judgments:
 
-| Judgment | Meaning |
-| --- | --- |
-| `parse(S) => t` | Source text parses to PeTTa runtime term `t`. |
-| `print(t) => S` | Runtime term prints to PeTTa surface text `S`. |
-| `Space |= t` | Term `t` is stored in `Space`. |
-| `match(Space, p, b) => r` | Space match with pattern `p` and body `b` can produce result `r`. |
-| `translate(t) => (Gs, Out)` | `translate_expr(t, Gs, Out)` succeeds. |
-| `run(P) => Obs` | Running program `P` produces observation `Obs`. |
+| Judgment                    | Meaning                                                           |
+|-----------------------------|-------------------------------------------------------------------|
+| `parse(S) => t`             | Source text parses to PeTTa runtime term `t`.                     |
+| `print(t) => S`             | Runtime term prints to PeTTa surface text `S`.                    |
+| `Space |= t`                | Term `t` is stored in `Space`.                                    |
+| `match(Space, p, b) => r`   | Space match with pattern `p` and body `b` can produce result `r`. |
+| `translate(t) => (Gs, Out)` | `translate_expr(t, Gs, Out)` succeeds.                            |
+| `run(P) => Obs`             | Running program `P` produces observation `Obs`.                   |
 
 ## 0.5 Versioning
 

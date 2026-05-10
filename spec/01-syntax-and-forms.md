@@ -84,12 +84,12 @@ immediately followed by the next element.
 
 Strings are delimited by `"`. Supported escapes in `string_chars//1`:
 
-| Source | Runtime character |
-| --- | --- |
-| `\n` | line feed |
-| `\t` | tab |
-| `\r` | carriage return |
-| `\X` for any other `X` | `X` |
+| Source                 | Runtime character |
+|------------------------|-------------------|
+| `\n`                   | line feed         |
+| `\t`                   | tab               |
+| `\r`                   | carriage return   |
+| `\X` for any other `X` | `X`               |
 
 Non-special escapes are accepted by dropping the backslash. For example `\q`
 parses as `q`.
@@ -109,14 +109,14 @@ escape semantics instead of raising a syntax error.
 
 Surface expressions parse to Prolog lists:
 
-| Source | Runtime term |
-| --- | --- |
-| `()` | `[]` |
-| `(a b c)` | `[a,b,c]` |
+| Source    | Runtime term                               |
+|-----------|--------------------------------------------|
+| `()`      | `[]`                                       |
+| `(a b c)` | `[a,b,c]`                                  |
 | `($x $x)` | `[X,X]` for one shared Prolog variable `X` |
-| `"abc"` | Prolog string `"abc"` |
-| `True` | atom `true` |
-| `False` | atom `false` |
+| `"abc"`   | Prolog string `"abc"`                      |
+| `True`    | atom `true`                                |
+| `False`   | atom `false`                               |
 
 There is no separate runtime constructor for HE-style symbol, variable,
 expression, and grounded atom kinds; PeTTa's atom categories are induced from

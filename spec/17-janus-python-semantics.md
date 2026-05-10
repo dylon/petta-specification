@@ -5,14 +5,14 @@
 PeTTa uses SWI Janus in the same OS process as SWI-Prolog. The Python state is
 process-global:
 
-| State component | Rule |
-| --- | --- |
-| `sys.modules` | Python imports are cached by module name. Re-importing returns the cached module unless Python import machinery reloads it. |
-| `sys.path` | PeTTa `.py import!` appends the module directory to `sys.path`. The append persists. |
-| Python globals | Module globals and `builtins` assignments persist across PeTTa calls in the same process. |
-| Object references | Janus object references preserve Python object identity while the reference is live. |
-| GIL/threading | Python execution follows Python's interpreter and GIL rules when called from SWI worker threads. |
-| stdout/stderr | Python writes to stdout/stderr become process stream effects. |
+| State component   | Rule                                                                                                                        |
+|-------------------|-----------------------------------------------------------------------------------------------------------------------------|
+| `sys.modules`     | Python imports are cached by module name. Re-importing returns the cached module unless Python import machinery reloads it. |
+| `sys.path`        | PeTTa `.py import!` appends the module directory to `sys.path`. The append persists.                                        |
+| Python globals    | Module globals and `builtins` assignments persist across PeTTa calls in the same process.                                   |
+| Object references | Janus object references preserve Python object identity while the reference is live.                                        |
+| GIL/threading     | Python execution follows Python's interpreter and GIL rules when called from SWI worker threads.                            |
+| stdout/stderr     | Python writes to stdout/stderr become process stream effects.                                                               |
 
 Janus state is not rolled back by Prolog backtracking or PeTTa transactions.
 The underlying SWI predicate is `py_call/2` or `py_call/3`, selected by the
@@ -22,11 +22,11 @@ source wrapper.
 
 PeTTa `py-call` receives a list `[Spec | Args]`.
 
-| Spec shape | Call target |
-| --- | --- |
-| `.method` | First PeTTa argument is the Python object; remaining PeTTa arguments are method arguments. If no receiver argument is present, the clause fails normally. |
+| Spec shape        | Call target                                                                                                                                               |
+|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `.method`         | First PeTTa argument is the Python object; remaining PeTTa arguments are method arguments. If no receiver argument is present, the clause fails normally. |
 | `module.function` | Calls `function` from imported Python module `module`, but only for exactly one dot according to SWI `atomic_list_concat([Module, Function], '.', Spec)`. |
-| `name` | Calls Python `builtins.name`. |
+| `name`            | Calls Python `builtins.name`.                                                                                                                             |
 
 Before dispatch, PeTTa converts a string spec to an atom. The spec must be an
 atom after conversion. Python exceptions propagate as Prolog exceptions unless
@@ -54,17 +54,17 @@ dispatch as a partial closure, for example `(partial py-call (...))`.
 
 Janus conversion is the PeTTa Python FFI boundary:
 
-| Prolog/PeTTa value | Python value |
-| --- | --- |
-| Integer | Python `int`. |
-| Float | Python `float`. |
-| Atom | Python `str` when passed as text-like data; callable specs are parsed by PeTTa before Janus call construction. |
-| String | Python `str`. |
-| `true` / `false` | Python `True` / `False` when Janus applies boolean conversion; otherwise atoms remain strings according to Janus conversion context. |
-| Proper list | Python list or tuple-compatible sequence according to Janus argument conversion. |
-| Dict term from Janus | SWI dict by default when keys are representable. |
-| Python `None` | SWI compound sentinel `@none`, displayed by PeTTa as `(@ none)`. |
-| Python object | SWI Janus object reference term. |
+| Prolog/PeTTa value   | Python value                                                                                                                         |
+|----------------------|--------------------------------------------------------------------------------------------------------------------------------------|
+| Integer              | Python `int`.                                                                                                                        |
+| Float                | Python `float`.                                                                                                                      |
+| Atom                 | Python `str` when passed as text-like data; callable specs are parsed by PeTTa before Janus call construction.                       |
+| String               | Python `str`.                                                                                                                        |
+| `true` / `false`     | Python `True` / `False` when Janus applies boolean conversion; otherwise atoms remain strings according to Janus conversion context. |
+| Proper list          | Python list or tuple-compatible sequence according to Janus argument conversion.                                                     |
+| Dict term from Janus | SWI dict by default when keys are representable.                                                                                     |
+| Python `None`        | SWI compound sentinel `@none`, displayed by PeTTa as `(@ none)`.                                                                     |
+| Python object        | SWI Janus object reference term.                                                                                                     |
 
 Return conversion uses Janus defaults: strings normally become SWI atoms unless
 Janus options request strings; dicts normally become SWI dicts when possible;
@@ -94,12 +94,12 @@ caught by PeTTa `import!` and converted to branch failure. The preceding
 `python/petta.py` initializes Janus, consults PeTTa Prolog files once, and
 calls helper predicates. The wrapper mutates process-global Prolog state:
 
-| Wrapper action | Effect |
-| --- | --- |
-| Consult PeTTa files | Loads parser, translator, spaces, builtins, and helper predicates. |
-| Set `working_dir` | `load_metta_file` retracts prior `working_dir/1` facts and asserts the file directory; `process_metta_string` leaves the current `working_dir/1` facts unchanged. |
-| Silent mode | `maybe_enable_silent(false)` asserts `silent(true)`; this persists until explicitly changed by later Prolog state mutation. |
-| MORK argv | If `mork_ffi/target/release/libmork_ffi.so` exists under the selected PeTTa path, the wrapper changes cwd to the PeTTa path, imports `janus_swi`, restores the original cwd only after that import succeeds, and calls `set_prolog_flag(argv, ['mork'])` before consulting PeTTa. No public Python constructor argument selects this mode. If the import raises before cwd restoration, the Python process cwd remains changed to the PeTTa path. |
+| Wrapper action      | Effect                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Consult PeTTa files | Loads parser, translator, spaces, builtins, and helper predicates.                                                                                                                                                                                                                                                                                                                                                                                |
+| Set `working_dir`   | `load_metta_file` retracts prior `working_dir/1` facts and asserts the file directory; `process_metta_string` leaves the current `working_dir/1` facts unchanged.                                                                                                                                                                                                                                                                                 |
+| Silent mode         | `maybe_enable_silent(false)` asserts `silent(true)`; this persists until explicitly changed by later Prolog state mutation.                                                                                                                                                                                                                                                                                                                       |
+| MORK argv           | If `mork_ffi/target/release/libmork_ffi.so` exists under the selected PeTTa path, the wrapper changes cwd to the PeTTa path, imports `janus_swi`, restores the original cwd only after that import succeeds, and calls `set_prolog_flag(argv, ['mork'])` before consulting PeTTa. No public Python constructor argument selects this mode. If the import raises before cwd restoration, the Python process cwd remains changed to the PeTTa path. |
 
 A Python API implementation claiming PeTTa semantics preserves process state
 across calls in the same Python process unless it explicitly starts a fresh

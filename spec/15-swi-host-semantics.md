@@ -9,16 +9,16 @@ different engine only if it implements the operational rules in this chapter.
 
 The semantic machine is WAM-style:
 
-| Component | Semantic role |
-| --- | --- |
-| Heap | Stores variables, numbers, strings, atoms, lists, and compound terms reachable from PeTTa. |
-| Environment | Holds local variables of the current generated goal and compiled predicate call. |
-| Trail | Records variable bindings that must be undone on backtracking. |
-| Choice stack | Stores alternatives from disjunction, clauses, nondeterministic builtins, and generated branches. |
-| Cut barrier | Marks the choice stack depth visible to a compiled `(cut)`. |
-| Dynamic database | Stores space facts, generated function clauses, type facts, registry predicates, translator hooks, and specializations. |
+| Component               | Semantic role                                                                                                             |
+|-------------------------|---------------------------------------------------------------------------------------------------------------------------|
+| Heap                    | Stores variables, numbers, strings, atoms, lists, and compound terms reachable from PeTTa.                                |
+| Environment             | Holds local variables of the current generated goal and compiled predicate call.                                          |
+| Trail                   | Records variable bindings that must be undone on backtracking.                                                            |
+| Choice stack            | Stores alternatives from disjunction, clauses, nondeterministic builtins, and generated branches.                         |
+| Cut barrier             | Marks the choice stack depth visible to a compiled `(cut)`.                                                               |
+| Dynamic database        | Stores space facts, generated function clauses, type facts, registry predicates, translator hooks, and specializations.   |
 | Non-backtrackable store | Stores thread-local `nb_setval` values such as user states, function metadata, specialization flags, and lambda counters. |
-| Effect log | Records stdout, stderr, halt, filesystem, process, random/time, Prolog FFI, Janus, and concurrency events. |
+| Effect log              | Records stdout, stderr, halt, filesystem, process, random/time, Prolog FFI, Janus, and concurrency events.                |
 
 The abstract WAM-style state is written:
 
@@ -31,15 +31,15 @@ no answer state. Exceptions return an exception state until caught by `catch`.
 
 PeTTa terms are SWI terms:
 
-| Term class | PeTTa origin | Equality behavior |
-| --- | --- | --- |
-| Variable | `$name`, `$_`, parser-created variables, Prolog FFI variables | Identity is variable cell identity. |
-| Number | parser numbers, arithmetic results, Python numeric conversion | Numeric comparison follows SWI arithmetic comparison. |
-| String | quoted source strings and Janus string conversion when configured as strings | String identity is exact text. |
-| Atom | symbols, booleans, spaces, function names | Atom identity is interned atom identity. |
-| Proper list | PeTTa expression/list syntax | Structural list term. |
-| Compound term | Prolog FFI or Janus object/proxy terms | Host compound term with functor and arguments. |
-| Attributed variable | CLPFD and Janus/foreign surfaces | Variable plus constraint attributes. |
+| Term class          | PeTTa origin                                                                 | Equality behavior                                     |
+|---------------------|------------------------------------------------------------------------------|-------------------------------------------------------|
+| Variable            | `$name`, `$_`, parser-created variables, Prolog FFI variables                | Identity is variable cell identity.                   |
+| Number              | parser numbers, arithmetic results, Python numeric conversion                | Numeric comparison follows SWI arithmetic comparison. |
+| String              | quoted source strings and Janus string conversion when configured as strings | String identity is exact text.                        |
+| Atom                | symbols, booleans, spaces, function names                                    | Atom identity is interned atom identity.              |
+| Proper list         | PeTTa expression/list syntax                                                 | Structural list term.                                 |
+| Compound term       | Prolog FFI or Janus object/proxy terms                                       | Host compound term with functor and arguments.        |
+| Attributed variable | CLPFD and Janus/foreign surfaces                                             | Variable plus constraint attributes.                  |
 
 Unification `t = u` recursively binds unbound variables, checks existing
 bindings, and trails each binding visible to backtracking. PeTTa follows SWI's
@@ -56,20 +56,20 @@ terms modulo variable renaming while preserving variable sharing.
 
 Executing a generated goal transforms the host state:
 
-| Goal form | Rule |
-| --- | --- |
-| `true` | Succeeds once with unchanged state. |
-| `fail` / `false` | Produces no answer state. |
-| `G1, G2` | Runs `G1`; for each answer state, runs `G2`. |
-| `G1 ; G2` | Pushes alternatives for both goals in source order; answers preserve Prolog choice order unless a concurrent rule applies. |
-| `Cond -> Then ; Else` | Runs `Cond`; on first success commits to choices made in `Cond` and runs `Then`; if `Cond` fails, runs `Else`. |
-| `Cond *-> Then ; Else` | If `Cond` has at least one answer, runs all `Cond, Then` answers; otherwise runs `Else`. |
-| `\+ G` | Succeeds once iff `G` has no answer; bindings made while proving `G` are discarded. |
-| `call(G)` | Constructs and invokes a runtime goal; a cut inside `G` is scoped to the meta-called goal. |
-| `once(G)` | Runs `G` and commits to the first answer. |
-| `!` | Discards all choice points younger than the current cut barrier and succeeds once. |
-| `catch(G, C, R)` | Runs `G`; if an exception unifies with catcher `C`, discards choice points created by `G`, restores bindings to the catch entry, and runs recovery `R`. |
-| `throw(E)` | Raises exception term `E` and unwinds to the nearest matching `catch`. |
+| Goal form              | Rule                                                                                                                                                    |
+|------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `true`                 | Succeeds once with unchanged state.                                                                                                                     |
+| `fail` / `false`       | Produces no answer state.                                                                                                                               |
+| `G1, G2`               | Runs `G1`; for each answer state, runs `G2`.                                                                                                            |
+| `G1 ; G2`              | Pushes alternatives for both goals in source order; answers preserve Prolog choice order unless a concurrent rule applies.                              |
+| `Cond -> Then ; Else`  | Runs `Cond`; on first success commits to choices made in `Cond` and runs `Then`; if `Cond` fails, runs `Else`.                                          |
+| `Cond *-> Then ; Else` | If `Cond` has at least one answer, runs all `Cond, Then` answers; otherwise runs `Else`.                                                                |
+| `\+ G`                 | Succeeds once iff `G` has no answer; bindings made while proving `G` are discarded.                                                                     |
+| `call(G)`              | Constructs and invokes a runtime goal; a cut inside `G` is scoped to the meta-called goal.                                                              |
+| `once(G)`              | Runs `G` and commits to the first answer.                                                                                                               |
+| `!`                    | Discards all choice points younger than the current cut barrier and succeeds once.                                                                      |
+| `catch(G, C, R)`       | Runs `G`; if an exception unifies with catcher `C`, discards choice points created by `G`, restores bindings to the catch entry, and runs recovery `R`. |
+| `throw(E)`             | Raises exception term `E` and unwinds to the nearest matching `catch`.                                                                                  |
 
 PeTTa `(cut)` compiles directly to `!`. Its scope is the generated Prolog goal
 or clause context, not a PeTTa-local marker. This is why PeTTa cut can commit
@@ -95,16 +95,16 @@ the accumulator goal in enumeration order, and returns the final accumulator.
 The dynamic database maps predicate indicators to ordered clause lists with
 generation metadata and clause references.
 
-| Operation | Rule |
-| --- | --- |
-| `asserta(Clause, Ref)` | Inserts `Clause` at the front of the predicate's clause list and returns a stable clause reference. |
-| `assertz(Clause, Ref)` | Inserts `Clause` at the end of the predicate's clause list and returns a stable clause reference. |
-| `asserta(Clause)` / `assertz(Clause)` | Same insertion without exposing the reference. |
-| `retract(Head)` | Selects the first visible matching clause, removes it, and succeeds once; on backtracking it may remove later matching clauses. |
-| `retractall(Head)` | Removes all visible matching clauses and succeeds once. |
-| `clause(Head, Body, Ref)` | Enumerates visible clauses whose heads unify with `Head`, yielding body and reference. |
-| `erase(Ref)` | Erases the clause identified by `Ref`; erased references cannot be used for successful clause enumeration. |
-| `current_predicate(Name/Arity)` | Succeeds for predicate indicators currently known to SWI. |
+| Operation                             | Rule                                                                                                                            |
+|---------------------------------------|---------------------------------------------------------------------------------------------------------------------------------|
+| `asserta(Clause, Ref)`                | Inserts `Clause` at the front of the predicate's clause list and returns a stable clause reference.                             |
+| `assertz(Clause, Ref)`                | Inserts `Clause` at the end of the predicate's clause list and returns a stable clause reference.                               |
+| `asserta(Clause)` / `assertz(Clause)` | Same insertion without exposing the reference.                                                                                  |
+| `retract(Head)`                       | Selects the first visible matching clause, removes it, and succeeds once; on backtracking it may remove later matching clauses. |
+| `retractall(Head)`                    | Removes all visible matching clauses and succeeds once.                                                                         |
+| `clause(Head, Body, Ref)`             | Enumerates visible clauses whose heads unify with `Head`, yielding body and reference.                                          |
+| `erase(Ref)`                          | Erases the clause identified by `Ref`; erased references cannot be used for successful clause enumeration.                      |
+| `current_predicate(Name/Arity)`       | Succeeds for predicate indicators currently known to SWI.                                                                       |
 
 Predicate calls use SWI's logical update view: a call observes the set of
 clauses visible when the call starts, plus transaction-local changes visible to

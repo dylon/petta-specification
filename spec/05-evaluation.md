@@ -11,10 +11,10 @@ calling `load_metta_file(File, Results)`.
 
 `main/0` has three argv modes:
 
-| SWI argv | Behavior |
-| --- | --- |
-| `[]` | Runs `prolog_interop_example`, prints a compiled sample, and halts. |
-| `[mork]` | Runs `prolog_interop_example`, then `mork_test`. |
+| SWI argv   | Behavior                                                                                                                                                                               |
+|------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `[]`       | Runs `prolog_interop_example`, prints a compiled sample, and halts.                                                                                                                    |
+| `[mork]`   | Runs `prolog_interop_example`, then `mork_test`.                                                                                                                                       |
 | `[File|_]` | Treats the first argument as the PeTTa file. Remaining arguments are ignored by `main/0`, though `silent`, `--silent`, and `-s` have already been read by `filereader.pl` during load. |
 
 Passing only `silent`, `--silent`, or `-s` therefore attempts to load a file with
@@ -31,11 +31,11 @@ forms.
 
 `process_form/3` cases:
 
-| Parsed form | Behavior |
-| --- | --- |
-| `expression` | Calls `add-atom(Space, Term, true)` and produces no result. |
-| `function` | Stores the equation, translates it to a Prolog clause, asserts the clause, records `translated_from`, and produces no result. |
-| `runnable` | Translates `(collapse Term)`, calls all generated goals, and returns the resulting list. |
+| Parsed form  | Behavior                                                                                                                      |
+|--------------|-------------------------------------------------------------------------------------------------------------------------------|
+| `expression` | Calls `add-atom(Space, Term, true)` and produces no result.                                                                   |
+| `function`   | Stores the equation, translates it to a Prolog clause, asserts the clause, records `translated_from`, and produces no result. |
+| `runnable`   | Translates `(collapse Term)`, calls all generated goals, and returns the resulting list.                                      |
 
 The top-level runnable wrapper means every `!Term` observes all successful
 solutions of `Term` as one list. A branch failure contributes no item.

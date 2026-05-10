@@ -11,10 +11,10 @@ with PeTTa-equivalent observations or explicitly record an expected failure.
 
 Arithmetic operations delegate to SWI-Prolog arithmetic:
 
-| Symbol | Predicate |
-| --- | --- |
-| `+`, `-`, `*`, `/`, `%` | `is`, `mod` |
-| `min`, `max`, `exp` | SWI arithmetic functions |
+| Symbol                                                                                                                 | Predicate                |
+|------------------------------------------------------------------------------------------------------------------------|--------------------------|
+| `+`, `-`, `*`, `/`, `%`                                                                                                | `is`, `mod`              |
+| `min`, `max`, `exp`                                                                                                    | SWI arithmetic functions |
 | `pow-math`, `sqrt-math`, `abs-math`, `log-math`, `trunc-math`, `ceil-math`, `floor-math`, `round-math`, trig functions | SWI arithmetic functions |
 
 Comparison operations return atoms `true` or `false`, not `True`/`False`.

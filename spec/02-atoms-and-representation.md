@@ -33,16 +33,16 @@ diverge or exhaust host resources.
 
 `get-metatype` classifies terms in this order:
 
-| Predicate | Result |
-| --- | --- |
-| `var(X)` | `Variable` |
-| `number(X)` | `Grounded` |
-| `string(X)` | `Grounded` |
-| `X == true` or `X == false` | `Grounded` |
-| `atom(X), fun(X)` | `Grounded` |
-| `is_list(X)` | `Expression` |
-| `atom(X)` | `Symbol` |
-| otherwise | fail |
+| Predicate                   | Result       |
+|-----------------------------|--------------|
+| `var(X)`                    | `Variable`   |
+| `number(X)`                 | `Grounded`   |
+| `string(X)`                 | `Grounded`   |
+| `X == true` or `X == false` | `Grounded`   |
+| `atom(X), fun(X)`           | `Grounded`   |
+| `is_list(X)`                | `Expression` |
+| `atom(X)`                   | `Symbol`     |
+| otherwise                   | fail         |
 
 Registered function symbols therefore have metatype `Grounded`, not `Symbol`.
 This is a PeTTa-vs-HE semantic difference.
@@ -56,14 +56,14 @@ current branch.
 
 PeTTa exposes several equality predicates:
 
-| Symbol | Source predicate | Semantics |
-| --- | --- | --- |
-| `==` | `A == B` | Prolog term identity without binding variables. |
-| `!=` | negated `==` | `false` when `A == B`, else `true`. |
-| `=` | `A = B` | Prolog unification, may bind variables. |
-| `=?` | `\+ \+ A=B` | unifiability test without retaining bindings. |
-| `=alpha` | `A =@= B` | Registered PeTTa variant/alpha equality. |
-| `=@=` | source predicate only | Defined as a Prolog predicate in `src/metta.pl`, but not registered in the initial `fun/1` list. A PeTTa expression headed by `=@=` is therefore data or a partial/dynamic dispatch artifact unless the symbol is later registered. |
+| Symbol   | Source predicate      | Semantics                                                                                                                                                                                                                           |
+|----------|-----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `==`     | `A == B`              | Prolog term identity without binding variables.                                                                                                                                                                                     |
+| `!=`     | negated `==`          | `false` when `A == B`, else `true`.                                                                                                                                                                                                 |
+| `=`      | `A = B`               | Prolog unification, may bind variables.                                                                                                                                                                                             |
+| `=?`     | `\+ \+ A=B`           | unifiability test without retaining bindings.                                                                                                                                                                                       |
+| `=alpha` | `A =@= B`             | Registered PeTTa variant/alpha equality.                                                                                                                                                                                            |
+| `=@=`    | source predicate only | Defined as a Prolog predicate in `src/metta.pl`, but not registered in the initial `fun/1` list. A PeTTa expression headed by `=@=` is therefore data or a partial/dynamic dispatch artifact unless the symbol is later registered. |
 
 The `test/3` helper uses `=@=` and exits the process with code `1` on
 failure. `assert/2` calls a generated Prolog goal and exits on failure.
@@ -74,13 +74,13 @@ Proper Prolog lists are PeTTa expressions. `()` and `[]` are the same runtime
 term. The builtins `cons`, `cons-atom`, `decons`, and `decons-atom` expose
 Prolog list construction/deconstruction:
 
-| Call | Result behavior |
-| --- | --- |
-| `(cons H T)` | `[H|T]` |
-| `(cons-atom H T)` | `[H|T]` |
-| `(decons-atom [H|T])` | `[H,T]` |
-| `(car-atom [H|_])` | `H` |
-| `(cdr-atom [_|T])` | `T` |
+| Call                   | Result behavior |
+|------------------------|-----------------|
+| `(cons H T)`           | `[H\|T]`        |
+| `(cons-atom H T)`      | `[H\|T]`        |
+| `(decons-atom [H\|T])` | `[H,T]`         |
+| `(car-atom [H\|_])`    | `H`             |
+| `(cdr-atom [_\|T])`    | `T`             |
 
 Calls whose Prolog pattern does not match fail. In a translated runnable,
 failure removes that nondeterministic branch rather than producing a HE-style

@@ -22,14 +22,14 @@ The comparison relation is between:
 
 A PeTTa-vs-HE test must classify every difference as:
 
-| Class | Meaning |
-| --- | --- |
-| `same` | Observations match modulo the common comparator. |
-| `petta-semantic-difference` | PeTTa current behavior intentionally differs from HE current behavior. |
-| `he-compat-library-gap` | Difference disappears or changes under `lib_he.metta`. |
-| `feature-gated` | Difference belongs to an undeclared gate. |
-| `host-dependent` | Difference is fully specified by `spec/15` through `spec/17`, but its concrete value depends on host input such as filesystem, argv, clock, random state, process environment, Python state, or optional loaded code. |
-| `host-scheduler-dependent` | Difference is fully specified by `spec/16` but exact interleaving or external input is not deterministic. |
+| Class                       | Meaning                                                                                                                                                                                                               |
+|-----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `same`                      | Observations match modulo the common comparator.                                                                                                                                                                      |
+| `petta-semantic-difference` | PeTTa current behavior intentionally differs from HE current behavior.                                                                                                                                                |
+| `he-compat-library-gap`     | Difference disappears or changes under `lib_he.metta`.                                                                                                                                                                |
+| `feature-gated`             | Difference belongs to an undeclared gate.                                                                                                                                                                             |
+| `host-dependent`            | Difference is fully specified by `spec/15` through `spec/17`, but its concrete value depends on host input such as filesystem, argv, clock, random state, process environment, Python state, or optional loaded code. |
+| `host-scheduler-dependent`  | Difference is fully specified by `spec/16` but exact interleaving or external input is not deterministic.                                                                                                             |
 
 ## 10.3 Alternative MeTTa Using PeTTa Semantics [N]
 
